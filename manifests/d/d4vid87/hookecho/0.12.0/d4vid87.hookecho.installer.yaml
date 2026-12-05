@@ -20,8 +20,8 @@ Installers:
 - Architecture: x64
   InstallerType: inno
   Scope: machine
-  InstallerUrl: https://github.com/d4vid87/hookecho/releases/download/build-a643187feb2984b95c20f33480df82bc6d685f35/HookEcho-setup-x86_64.exe
-  InstallerSha256: 0D835FB53D5292D6B54B1168E4B7E69FB66177E1ADFB590F8F6C0070B847EE60
+  InstallerUrl: https://github.com/d4vid87/hookecho/releases/download/build-559b7279c1602b40df2f078e097707b0d6611d5b/HookEcho-setup-x86_64.exe
+  InstallerSha256: 7C31AABDE01CB20C71BD647CFF3ECE3853356CFD41E0E88E2B48B65270CC8A20
   UpgradeBehavior: uninstallPrevious
   ProductCode: '{c5f4f6f0-52c0-4b6e-9d3e-2c8f6f7d1b11}_is1'
   AppsAndFeaturesEntries:
@@ -32,12 +32,12 @@ Installers:
 - Architecture: x64
   InstallerType: wix
   Scope: machine
-  InstallerUrl: https://github.com/d4vid87/hookecho/releases/download/build-a643187feb2984b95c20f33480df82bc6d685f35/HookEcho-x86_64.msi
-  InstallerSha256: DE09CCD49E95FD3E574DDB436F9816FD0DAAEDCAAE6583E55AE6C7294BD97157
+  InstallerUrl: https://github.com/d4vid87/hookecho/releases/download/build-559b7279c1602b40df2f078e097707b0d6611d5b/HookEcho-x86_64.msi
+  InstallerSha256: 4F7CBB6FA675E51BB5970A4037C3FF1EAB7F8D35A49FE9D6F30FE3F4FFDC19CD
   UpgradeBehavior: uninstallPrevious
-  ProductCode: '{893DD1C1-4577-4062-A69B-110C95FE315D}'
+  ProductCode: '{D2DE4BA9-D4BD-4AD7-A92A-2ECF90B5B057}'
   AppsAndFeaturesEntries:
-  - ProductCode: '{893DD1C1-4577-4062-A69B-110C95FE315D}'
+  - ProductCode: '{D2DE4BA9-D4BD-4AD7-A92A-2ECF90B5B057}'
     UpgradeCode: '{25FF064B-8DC5-4675-B924-414268CA1A45}'
   InstallationMetadata:
     DefaultInstallLocation: '%ProgramFiles%\HookEcho\piper\espeak-ng-data'
@@ -47,7 +47,7 @@ Installers:
   NestedInstallerFiles:
   - RelativeFilePath: hookecho.exe
     PortableCommandAlias: hookecho
-  InstallerUrl: https://github.com/d4vid87/hookecho/releases/download/build-a643187feb2984b95c20f33480df82bc6d685f35/hookecho-windows-x86_64.zip
-  InstallerSha256: 8AFF6089C960F7FD495FB1A6F49991B64095151452485A17619EFB3FB1BF0AB8
+  InstallerUrl: https://github.com/d4vid87/hookecho/releases/download/build-559b7279c1602b40df2f078e097707b0d6611d5b/hookecho-windows-x86_64.zip
+  InstallerSha256: 05BE5F69FC5EE8792E952027A9E5E30CD5883DA71945E65F42B314A3726924E9
 ManifestType: installer
 ManifestVersion: 1.28.0
