@@ -1,0 +1,95 @@
+# Created with YamlCreate.ps1 Dumplings Mod
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.28.0.schema.json
+
+PackageIdentifier: DeepSeek.DeepSeekHarnessDesktop
+PackageVersion: 0.3.0-rc.1
+PackageLocale: en-US
+Publisher: Hangzhou DeepSeek Artificial Intelligence Co., Ltd.
+PublisherUrl: https://deepseek.com/
+PublisherSupportUrl: https://github.com/deepseek-ai/deepseek-harness/discussions
+PrivacyUrl: https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html
+Author: Hangzhou DeepSeek Artificial Intelligence Co., Ltd.
+PackageName: DeepSeek Harness
+PackageUrl: https://deepseek.com/harness
+License: MIT
+LicenseUrl: https://github.com/deepseek-ai/deepseek-harness/blob/HEAD/LICENSE
+Copyright: Copyright © 2026 DeepSeek Harness
+CopyrightUrl: https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html
+ShortDescription: Desktop application for DeepSeek Harness, an open-source agent harness
+Description: DeepSeek Harness is the desktop application for DeepSeek Harness (dsh), an open-source agent harness developed by DeepSeek AI. It bundles the dsh runtime in an Electron desktop shell and hosts the dsh Web UI locally, so agents can work with files, terminals, browsers, models, and plugins through an everything-is-a-plugin architecture.
+Tags:
+- ai
+- deepseek
+- deepseek-harness
+- dsh
+- large-language-model
+- llm
+ReleaseNotes: |-
+  New Features
+  Improvements
+  Bug Fixes
+  Chores
+  - Add a code review page for your related pull requests: view and act on them in one place, open a conversation with the agent inside the page, and open a single change request as a right-sidebar tab. by @LegGasai, @shigma, @imccyu, @turtle2099, @ZiyaZhang
+  - The workspace menu now includes Archive all sessions, which archives every unarchived session in the workspace at once. by @std4453
+  - Fix pending messages being lost after unexpected errors before a step starts. by @liukx0205
+  - Raise the Node.js minimum to 24.22.3 / 26.13.1, upgrade clients to React 19, and support both TypeScript 6 and TypeScript 7 for builds. by @imccyu
+  - Add the ability to install and manage MCP and CLI connectors, with official connectors for Linear, Notion, Tencent Docs, Feishu, WeCom, Tencent Meeting, and DingTalk. Manage accounts and authorization in one place, load MCP tools on demand, and import MCP servers from Codex and Claude Code. by @grllll, @ZiyaZhang
+  - Insert references to sidebar Sessions or selected files into the conversation draft. by @turtle2099, @Kaige-Gao, @liukx0205, @mektpoy
+  - Fix typed answers being lost when a question card closes early and edits being lost when a queued message is taken; the lost content is now kept in the composer draft. by @turtle2099, @liukx0205, @mektpoy
+  - Upgrade to Cordis 4.0.0-rc.12 and adapt Loader/Include APIs, YAML parsing, and config validation; unify service access errors; make ctx.emit() run all listeners and aggregate thrown errors; restrict HMR to evaluated modules. by @shigma, @turtle2099
+  - Add Web remote connection settings with QR codes, sign-in links, and device pairing management, plus a standard connection authentication API for plugins. by @EricMoin, @imccyu, @LegGasai
+  - The right-sidebar file tree can open directory links from messages and expand directories outside the worktree. by @shigma, @LegGasai
+  - Fix draft attachments being lost when switching sessions; uploads and image previews are retained. by @mektpoy
+  - Plugins now load from the dependency paths declared by their bundles, preventing startup failures when another plugin brings in a package with the same name. by @imccyu
+  - Add the Session panel: view environment, change requests, subagents, side conversations, background jobs, and other details in summary or detail views. by @LegGasai, @Tuyixiang, @imccyu
+  - Press ↑ in an empty composer to recall sent text from this conversation, then use ↑ or ↓ to browse it without overwriting a draft you are editing. by @std4453
+  - Fix sessions getting stuck after switching models when the first request overflows the context; recovery and /compact summarize with the model that last answered. by @LegGasai
+  - Remove the `agent-loop` factory methods and declarative `agents` config; Agent creation and resumption now go through `ctx.agents`, and plugins should follow the upgrade guide. by @Dudu-0223
+  - Add read/unread status for sessions, mark finished sessions unread, and switch the status from the session menu or a keyboard shortcut; improve returning to recent sessions while preserving sidebar state. by @Saafo, @imccyu
+  - Copy the current session ID from the session header’s More menu. by @turtle2099, @CreatixChu, @mektpoy, @tianyicui
+  - Fix live configuration reloads restarting plugins and invalidating SDK handshakes or open Sessions when persona or sandbox settings change. by @LegGasai
+  - Adjust responsibilities across Session plugins: separate lifecycle, data state, and client-side projections. Session.create and related APIs are deprecated; custom configs and extensions must follow the upgrade guide. by @imccyu, @mektpoy
+  - Import DeepSeek conversations from your signed-in DeepSeek account and use the built-in Chat mode; see the [Import DeepSeek chats guide](https://deepseek-harness.github.io/deepseek-harness/en/guide/deepseek-chat-import). by @LegGasai
+  - Chat and Trajectory show system instruction updates by source. Trajectory also shows the prompt in effect and which tools were added or removed. by @Tuyixiang
+  - Fix the composer staying locked as Session unavailable after the Host lists a Session again, which required a page reload. by @turtle2099
+  - Adjust the model catalog and default-model initialization interfaces. by @Dudu-0223
+  - Voice input now supports DeepSeek cloud transcription. by @LegGasai
+  - Opt in to reminders that prompt the agent to review unfinished tasks after a configurable number of assistant messages without a list update. by @kermanx
+  - Fix custom Anthropic routes being rejected when tool-list changes invalidate the thinking signature. by @LegGasai
+  - Adjust branched-session creation APIs: custom fork calls must supply both the full history and parentSource. by @liukx0205
+  - The plugin market can add Git repositories, including private ones, as plugin sources. by @acehinnnqru
+  - Use `@` in chat to find and reference installed plugins, so the agent can see their versions, install locations, and whether they’re enabled. by @turtle1999
+  - Fix multi-column tables in replies overflowing the message width: they now wrap within the text and scroll horizontally inside the table only when still too wide. by @turtle2099, @ZiyaZhang
+  - SDK session resume accepts a permissionMode that overrides stored permissions. by @koalazf99
+  - The experimental Read aloud plugin uses DeepSeek text-to-speech to read completed assistant replies aloud. by @LegGasai
+  - Improve fuzzy and cross-language matching in search lists (for example, cpt finds /compact), and add name and path search to the workspace picker for new sessions. by @turtle1999, @acehinnnqru
+  - Fix the Web client getting stuck reconnecting after a dropout on a slow network. by @turtle2099, @imccyu
+  - Add an `sdk-preset` profile to the SDK with the same Agent presets as Web and live configuration reloads. by @LegGasai
+  - Add an experimental session auto-resume plugin. After a restart, it can resume interrupted sessions either automatically or after explicit confirmation. by @turtle2099, @CreatixChu, @LegGasai, @imccyu, @tianyicui, @turtle1999
+  - web_fetch shows readable causes and suggested actions for network failures. by @turtle2099, @Elevator14B
+  - Fix HTTP streaming requests failing on GET/HEAD when a request body was still attached. by @std-microblock
+  - Standardize how frontend plugin packages are loaded, with the framework installing styles on mount; provide ui-slots, ui-primitives, ui-dockkit, and ui-react as replaceable plugin packages. by @imccyu
+  - Add an experimental Timeline plugin to view the agent task tree, blockers, progress reports, and Session discussions. by @Magolor
+  - The /office command now covers Word, PowerPoint, and Excel. Migrate old format-specific commands and custom settings. Office guidance also explains how to work with existing PDFs using pypdf, included with Python. by @yudshj
+  - Fix an intermittent SDK startup check timeout on some Linux systems caused by the CLI hanging after printing its version. by @koalazf99
+  - Web plugins can enable experimental JavaScript and style isolation per package. Update selectors that depend on the old slot DOM hierarchy and adjust code that uses the changed global hooks. by @imccyu
+  - Add experimental side conversations: use `/side` to branch the current conversation into the right sidebar, then rename, archive, or reopen it. by @liukx0205, @turtle2099, @Dudu-0223, @Magolor, @Yifffan, @imccyu
+  - Preview manual or automatic compaction summaries in the right sidebar from the compaction entry in the conversation. by @yudshj
+  - Fix the default model and reasoning effort for new sessions being reset when signing back in with only a DeepSeek account. by @LegGasai
+  - Support Cordis plugin configuration on the frontend as well as the backend, with live synchronization for volatile fields. by @imccyu
+  - Add an experimental IM plugin for QQ, Telegram, Feishu, and Lark. Create or bind bots by QR code, and start tasks and exchange text, rich text, and media in group and private chats. by @shigma, @std-microblock
+  - Drag another regular session from the list into the right sidebar to continue chatting without leaving the current session. by @turtle2099, @Yifffan, @liukx0205
+  - DeepSeek Messages and pi-ai adapters retry requests with invalid tool arguments and keep the turn going. by @turtle2099, @LegGasai
+  - The Cordis creation-mode inspection tools are now merged into cordis_inspect, which can report the running DSH version. The tool is available in standard profiles and SDK defaults, SDK defaults can also connect to MCP servers, and sdk-minimal stays lean. by @sjw1231, @imccyu, @turtle1999, @turtle2099, @Dudu-0223
+  - Improve worktrees and local changes: worktrees can stage and commit changes in workspace-write mode, be created from remote branches with custom names, or be created after the first message; local changes support staging, restoring, and viewing other branches and worktrees. Also improve change request status feedback, narrow-window layouts, and diff review, and fix worktree base comparisons and PRs touched inside PTC programs not being bound. by @LegGasai, @imccyu, @turtle2099
+  - Fix excessive memory retention after read and glob process large files or result sets. by @turtle2099, @imccyu
+  - Update the plugin development guidance to require progress bars for long operations that users wait for or monitor. by @turtle1999
+  - Improve the subagent conversation experience to match main conversations: attach images, switch the current session model, and update available models, with clearer parent/child message attribution and notifications plus smoother authorization settings. by @Dudu-0223, @turtle2099, @Yifffan
+
+  [以上为节选，完整更新说明见 / Excerpt, full notes: https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.1]
+ReleaseNotesUrl: https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.1
+Documentations:
+- DocumentLabel: Documentation
+  DocumentUrl: https://deepseek-harness.github.io/deepseek-harness/
+ManifestType: defaultLocale
+ManifestVersion: 1.28.0
